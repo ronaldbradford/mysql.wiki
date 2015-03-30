@@ -2,7 +2,7 @@
 
 ## Installation
 
-The following steps install a MySQL backup script that currently uses [mysqldump](https://dev.mysql.com/doc/refman/5.6/en/mysqldump.html) as a means of MySQL backup. This client utility is included with installation of MySQL server.
+The following steps install a MySQL backup script that currently uses [mysqldump](https://dev.mysql.com/doc/refman/5.6/en/mysqldump.html) as a means of MySQL backup. This client utility is included with installation of MySQL server.  This script is designed for MySQL environments where there is one general schema. This script is NOT applicable for multi-schema environments.
    
     sudo su -
     cd /opt
@@ -93,11 +93,35 @@ To test the backup script in non interactive mode (e.g. to simulate cron usage)
 
 This will redirect output to `${BACKUP_DIR}/backup.log`
 
-   $  ls -l /backup/
-   total 208
-   -rw-r--r-- 1 root root   1020 Mar 28 19:52 backup.log
-   -rw-r--r-- 1 root root 168202 Mar 28 19:52 mysql.data.20150328.sql.gz
-   -rw-r--r-- 1 root root   1436 Mar 28 19:52 mysql.objects.20150328.sql
-   -rw-r--r-- 1 root root  30984 Mar 28 19:52 mysql.schema.20150328.sql
-   $ cat /backup/backup.log
-   ...
+    $  ls -l /backup/
+    total 208
+    -rw-r--r-- 1 root root   1020 Mar 28 19:52 backup.log
+    -rw-r--r-- 1 root root 168202 Mar 28 19:52 mysql.data.20150328.sql.gz
+    -rw-r--r-- 1 root root   1436 Mar 28 19:52 mysql.objects.20150328.sql
+    -rw-r--r-- 1 root root  30984 Mar 28 19:52 mysql.schema.20150328.sql
+    $ cat /backup/backup.log
+    ...
+
+To view which schemas exist in your MySQL Instance
+
+    mysql --defaults-file=/opt/mysql/etc/backup_mysql.my.cnf -e "SHOW SCHEMAS"
+
+The output will look similar to the following:
+
+    +--------------------------+  
+    | Database                 |
+    +--------------------------+
+    | information_schema       |
+    | demo_schema              |
+    | mysql                    |
+    | performance_schema       |
+    +--------------------------+
+
+The backup command for this MySQL instance would be:
+
+
+    /opt/mysql/scripts/backup_mysql.sh -f -d demo_schema
+
+NOTE: the `-f` option flushes the binary logs which is helpful for backup of the MySQL binary logs.  
+This also provides a best guess when restoring a database without knowing the position of the MySQL binary log for point-in-time recovery, or for when creating a replication slave.
+

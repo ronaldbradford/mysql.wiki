@@ -12,14 +12,14 @@ The following steps install a MySQL backup script that currently uses [mysqldump
 
 There are various different products and processes to having a good MySQL backup strategy.  Various options are discussed in the Book  [Effective MySQL: Backup and Recovery](http://effectivemysql.com/book/backup-recovery/)
 
-## Updating 
+## Updating Scripts
 
     sudo su -
     cd /opt/mysql
     git pull
     git rev-parse HEAD
 
-## Configuration
+## Default Configuration
 
 This script is configurable per MySQL instance. To use the default configuration, run the following:
 
@@ -37,4 +37,23 @@ NOTE: The default configuration assumes you are backing up a MySQL Master Instan
 
 
 NOTE: These commands are run as the 'root' OS user however the backup script does not need to executed as that user. Providing the OS user has read permissions to the scripts and configuration, and write permissions to the directory defined BACKUP_DIR, this can be easily configured for a non privileged user.
+
+## Script Syntax
+
+    /opt/mysql/scripts/backup_mysql.sh --help
+
+
+
+    Usage: backup_mysql.sh -d <schema> [ -f | -q | -v | --help | --version ]
+    Required:
+      -d         MySQL Database schema
+    Optional:
+      -f         Flush Logs before backup
+      -q         Quiet Mode
+      -v         Verbose logging
+      --help     Script help
+      --version  Script version (1.1  23-MAR-2015)
+
+    Dependencies:
+      common.sh
 

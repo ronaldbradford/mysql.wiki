@@ -125,3 +125,11 @@ The backup command for this MySQL instance would be:
 NOTE: the `-f` option flushes the binary logs which is helpful for backup of the MySQL binary logs.  
 This also provides a best guess when restoring a database without knowing the position of the MySQL binary log for point-in-time recovery, or for when creating a replication slave.
 
+## Scheduling
+
+The backup script should be run in 'cron' on a daily basis. An example setup to run at 3am is:
+
+    $ crontab -l
+    # m h  dom mon dow   command 
+    0 3 * * * /opt/mysql/scripts/backup_mysql.sh -f -d demo_schema
+

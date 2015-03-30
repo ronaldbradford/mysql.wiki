@@ -42,7 +42,7 @@ NOTE: These commands are run as the 'root' OS user however the backup script doe
 
     /opt/mysql/scripts/backup_mysql.sh --help
 
-
+This will produce the output: 
 
     Usage: backup_mysql.sh -d <schema> [ -f | -q | -v | --help | --version ]
     Required:
@@ -57,3 +57,47 @@ NOTE: These commands are run as the 'root' OS user however the backup script doe
     Dependencies:
       common.sh
 
+## Default Operation
+
+    /opt/mysql/scripts/backup_mysql.sh -d mysql
+
+This will produce the output:
+
+
+    20150328 19:57:26 +0000 INFO  [backup_mysql] Script started (Version: 1.1 23-MAR-2015)
+    20150328 19:57:26 +0000 INFO  [backup_mysql] MySQL backup processing of Host 'demo' Schema 'mysql'
+    20150328 19:57:26 +0000 INFO  [backup_mysql] Generating 'mysql' schema definition
+    20150328 19:57:26 +0000 INFO  [backup_mysql] Generating 'mysql' objects definition
+    20150328 19:57:26 +0000 INFO  [backup_mysql] Generating 'mysql' data with additional options ' '
+    20150328 19:57:26 +0000 INFO  [backup_mysql] -rw-r--r-- 1 root root 543K Mar 28 19:57 /backup/mysql.data.20150328.sql
+    20150328 19:57:26 +0000 INFO  [backup_mysql] 7eca74b21812eccd4c35e3edea2bf315 /backup/mysql.data.20150328.sql
+    20150328 19:57:26 +0000 INFO  [backup_mysql] -rw-r--r-- 1 root root 147K Mar 28 19:57 /backup/mysql.data.20150328.sql.gz
+    20150328 19:57:26 +0000 INFO  [backup_mysql] 4ce684101df3e31d4d049508bf1d2d71 /backup/mysql.data.20150328.sql.gz
+    20150328 19:57:26 +0000 INFO  [backup_mysql] Script completed successfully (0 secs)
+
+
+You can verify this output with:
+
+    . /opt/mysql/etc/backup_mysql.cnf
+    ls -l ${BACKUP_DIR}
+
+    total 204
+    -rw-r--r-- 1 root root      0 Mar 28 19:52 backup.log
+    -rw-r--r-- 1 root root 168201 Mar 28 19:52 mysql.data.20150328.sql.gz
+    -rw-r--r-- 1 root root   1436 Mar 28 19:52 mysql.objects.20150328.sql
+    -rw-r--r-- 1 root root  30984 Mar 28 19:52 mysql.schema.20150328.sql
+
+To test the backup script in non interactive mode (e.g. to simulate cron usage)
+
+    echo "/opt/mysql/scripts/backup_mysql.sh -d mysql" | at now
+
+This will redirect output to `${BACKUP_DIR}/backup.log`
+
+   $  ls -l /backup/
+   total 208
+   -rw-r--r-- 1 root root   1020 Mar 28 19:52 backup.log
+   -rw-r--r-- 1 root root 168202 Mar 28 19:52 mysql.data.20150328.sql.gz
+   -rw-r--r-- 1 root root   1436 Mar 28 19:52 mysql.objects.20150328.sql
+   -rw-r--r-- 1 root root  30984 Mar 28 19:52 mysql.schema.20150328.sql
+   $ cat /backup/backup.log
+   ...

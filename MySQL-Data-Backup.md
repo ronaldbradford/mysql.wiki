@@ -1,4 +1,4 @@
-# Backup MySQL
+# MySQL Data Backup
 
 ## Installation
 
